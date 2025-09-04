@@ -1,0 +1,114 @@
+/* Directivas principales de Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos base personalizados (opcional) */
+@layer base {
+  body {
+    font-family: 'Inter', 'Arial', sans-serif;
+  }
+  
+  /* Reset para elementos de formulario */
+  input, textarea, select {
+    @apply border-0 outline-none;
+  }
+}
+
+
+
+/* Fondo base */
+#background-container {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  /* Desktop por defecto */
+  background-image: url('./src/assets/images/background-desktop.png');
+  z-index: -1;
+}
+
+/* Líneas verticales + curvas (esquinas) */
+#background-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image: 
+    url('./src/assets/images/pattern-lines.svg'),      /* líneas verticales */
+    url('./src/assets/images/pattern-squiggly-line-top.svg'),   /* curva esquina sup der */
+    url('./src/assets/images/pattern-squiggly-line-bottom-desktop.svg'); /* curva esquina inf izq */
+
+  background-repeat: no-repeat, no-repeat, no-repeat;
+
+  background-position: 
+    center top,   /* líneas verticales */
+    top right,    /* curva esquina sup der */
+    bottom left;  /* curva esquina inf izq */
+
+  background-size: 
+    100% auto,       /* líneas verticales */
+    400px auto,   /* curva esquina sup der */
+    800px auto;   /* curva esquina inf izq */
+
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* Círculos concéntricos */
+#background-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image: 
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='217' height='217' viewBox='0 0 217 217'><circle cx='108.5' cy='108.5' r='54' stroke='white' stroke-width='1.5' stroke-opacity='0.35' fill='none'/><circle cx='108.5' cy='108.5' r='108' stroke='white' stroke-width='1.5' stroke-opacity='0.35' fill='none'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='217' height='217' viewBox='0 0 217 217'><circle cx='108.5' cy='108.5' r='54' stroke='white' stroke-width='1.5' stroke-opacity='0.35' fill='none'/><circle cx='108.5' cy='108.5' r='108' stroke='white' stroke-width='1.5' stroke-opacity='0.35' fill='none'/></svg>"); /* dos veces */
+
+  background-repeat: no-repeat, no-repeat;
+
+  background-position: 
+    70% 60%,   /* derecha-centro */
+    2% -7%;   /* arriba-izquierda */
+
+  background-size: 
+    150px auto, 
+    150px auto;
+
+  opacity: 0.2; /* controlado por el SVG */
+  z-index: 2;
+}
+
+/* Ajustes para mobile */
+@media (max-width: 767px) {
+  #background-container {
+    background-image: url('./src/assets/images/background-mobile.png');
+    background-attachment: scroll;
+  }
+
+  #background-container::before {
+    background-size: 
+      150% auto,    /* líneas verticales */
+      150px auto, /* curva sup der más pequeña */
+      250px auto; /* curva inf izq más pequeña */
+
+    background-position: 
+      center top,
+      top right -20px, 
+      bottom left -20px;
+  }
+
+  #background-container::after {
+    background-position: 
+      130% 60%, 
+      -12% -6%;
+    background-size: 
+      120px auto, 
+      120px auto;
+  }
+}

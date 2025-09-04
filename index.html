@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conference Ticket Generator - Coding Conf 2025</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom CSS si lo necesitas -->
+  <link rel="stylesheet" href="./src/styles/main.css">
+  
+  <!-- Preload critical images -->
+  <link rel="preload" href="./src/assets/images/background-desktop.png" as="image" media="(min-width: 768px)">
+  <link rel="preload" href="./src/assets/images/background-mobile.png" as="image" media="(max-width: 767px)">
+</head>
+<body class="font-sans antialiased">
+  <div id="app-container" class="min-h-screen relative overflow-hidden">
+    <!-- Background container (manejará los diferentes backgrounds) -->
+    <div id="background-container" class="absolute inset-0 -z-10 bg-gradient-to-br from-purple-900 to-blue-900"></div>
+    
+    <!-- Header -->
+    <header id="header-container" class="relative z-10 pt-8 pb-4">
+      <!-- El contenido se inyecta desde Header.js -->
+    </header>
+    
+    <!-- Main content wrapper -->
+    <main id="main-container" class="relative z-10 flex-1 px-4 pb-8">
+      <!-- Form view (inicial) -->
+      <section id="form-view" class="transition-all duration-500 ease-in-out">
+        <!-- El contenido se inyecta desde FormView.js -->
+      </section>
+      
+      <!-- Success view (después del submit) -->
+      <section id="success-view" class="hidden transition-all duration-500 ease-in-out">
+        <!-- El contenido se inyecta desde SuccessView.js -->
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

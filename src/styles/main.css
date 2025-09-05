@@ -27,7 +27,7 @@
   background-attachment: fixed;
 
   /* Desktop por defecto */
-  background-image: url('./src/assets/background-desktop.png');
+  background-image: url('/background-desktop.png');
   z-index: -1;
 }
 
@@ -39,9 +39,9 @@
   pointer-events: none;
 
   background-image: 
-    url('./src/assets/pattern-lines.svg'),      /* líneas verticales */
-    url('./src/assets/pattern-squiggly-line-top.svg'),   /* curva esquina sup der */
-    url('./src/assets/pattern-squiggly-line-bottom-desktop.svg'); /* curva esquina inf izq */
+    url('/pattern-lines.svg'),      /* líneas verticales */
+    url('/pattern-squiggly-line-top.svg'),   /* curva esquina sup der */
+    url('/pattern-squiggly-line-bottom-desktop.svg'); /* curva esquina inf izq */
 
   background-repeat: no-repeat, no-repeat, no-repeat;
 
@@ -87,7 +87,7 @@
 /* Ajustes para mobile */
 @media (max-width: 767px) {
   #background-container {
-    background-image: url('./src/assets/background-mobile.png');
+    background-image: url('/background-mobile.png');
     background-attachment: scroll;
   }
 

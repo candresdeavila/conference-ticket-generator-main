@@ -34,7 +34,7 @@ export default function FormView() {
 
         <div>
           <label for="github" class="block text-sm font-medium text-white mb-1">GitHub Username</label>
-          <input id="github" name="github" type="text" placeholder="@yourusername" required
+          <input id="github" name="github" type="text" maxlength="50" placeholder="@yourusername" required
             class="w-full p-3 rounded-lg bg-white/5 border border-white/10 text-white" />
           <p id="error-github" class="text-xs text-rose-400 mt-1 hidden"></p>
         </div>

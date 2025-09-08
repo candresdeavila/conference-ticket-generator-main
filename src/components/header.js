@@ -7,7 +7,7 @@ export default function header() {
     <div class="max-w-3xl mx-auto px-4 text-center text-white mb-6">
       <!-- badge / marca -->
       <div class="inline-flex items-center gap-2 px-3 py-1 mb-2">
-        <img src="./public/logo-mark.svg" alt="logo-mark" class="h-4 w-4">
+        <img src="/logo-mark.svg" alt="logo-mark" class="h-4 w-4">
         <span class="text-base font-black tracking-widest">Coding Conf</span>
       </div>
 

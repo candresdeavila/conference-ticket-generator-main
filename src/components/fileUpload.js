@@ -18,7 +18,7 @@ export default function FileUpload(mountId = 'upload-container') {
         <!-- Contenido por defecto -->
         <div id="drop-content" class="text-center px-4">
           <div id="upload-icon" class="flex items-center justify-center w-11 h-11 bg-white/20 rounded-xl border border-white/30 mx-auto mb-2">
-            <img src="./public/icon-upload.svg" alt="icon-upload" width="28" height="28" />
+            <img src="/public/icon-upload.svg" alt="icon-upload" width="28" height="28" />
           </div>
           <p class="text-sm">Drag and drop or click to upload</p>
         </div>

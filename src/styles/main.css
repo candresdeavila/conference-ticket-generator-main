@@ -112,3 +112,27 @@
       120px auto;
   }
 }
+
+
+.ticket-shape {
+  position: relative;
+  padding: 1.5rem;
+}
+
+.ticket-shape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url('./public/pattern-ticket.svg') no-repeat center / contain;
+  mask: url('./public/pattern-ticket.svg') no-repeat center / contain;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(6px);
+  z-index: 0;
+  border-radius: 1rem;
+}
+
+.ticket-shape > * {
+  position: relative;
+  z-index: 1; /* El contenido queda encima del shape */
+}

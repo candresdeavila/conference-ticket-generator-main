@@ -3,6 +3,7 @@ console.log("✅ FormView.js (versión validación con mensajes) cargado");
 
 // src/components/FormView.js
 import FileUpload from './fileUpload.js';
+import { renderSuccessView } from './successView.js';
 
 // Constantes de validación
 const NAME_PATTERN = '^[A-Za-záéíóúñÁÉÍÓÚÑ\\s]+$';
@@ -69,24 +70,10 @@ export default function FormView() {
 
 
 
-
-
-
-
-
-console.log("¿Encontró el form?", form);
-
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   console.log("Evento submit CAPTURADO");
-  console.log("Valores capturados:", { 
-  name: name.value, 
-  email: email.value, 
-  github: github.value, 
-  avatarFile, 
-  avatarURL 
-});
-
+  
   let isValid = true;
 
   // limpiar errores antes de validar
@@ -155,92 +142,22 @@ form.addEventListener('submit', (e) => {
 
   if (!isValid) return;
 
-  // si todo ok
-  console.log({
-    name: name.value,
-    email: emailVal,
-    github: githubVal,
-    avatarFile,
-    avatarURL
-  });
+  // ✅ si todo ok → mostrar success view
+    const formData = {
+      name: nameVal,
+      email: emailVal,
+      github: githubVal,
+      avatarURL
+    };
+
+    console.log("✅ Datos válidos:", formData);
+
+    // Reemplaza el contenido con la vista success
+    const appRoot = document.getElementById('success-view');
+    appRoot.innerHTML = renderSuccessView(formData);
+    appRoot.classList.remove('hidden');   // 👈 mostrarlo
+    mount.classList.add('hidden'); // ocultar form-view
 });
 
-
-//   console.log("¿Encontró el form?", form);
-// form.addEventListener('submit', (e) => {
-//   e.preventDefault();
-//   console.log("Evento submit CAPTURADO");
-// });
-// console.log("Listener ENGANCHADO al form");
-
-
-//   form.addEventListener('submit', (e) => {
-    
-//     e.preventDefault();
-//     console.log("Evento submit CAPTURADO");
-//     console.log("Valores capturados:", { name, email, github, avatarFile, avatarURL });
-
-//     let isValid = true;
-
-//     // limpiar errores antes de validar
-//     mount.querySelectorAll('p[id^="error-"]').forEach(p => {
-//       p.textContent = '';
-//       p.classList.add('hidden');
-//     });
-
-//     const fileError = document.getElementById('file-error');
-//     fileError.classList.add('hidden');
-
-//     // Full Name
-//     if (!name.value.trim()) {
-//       const errorEl = document.getElementById('error-name');
-//       errorEl.textContent = 'Full name is required.';
-//       errorEl.classList.remove('hidden');
-//       isValid = false;
-//     }
-
-//     // Email
-//     const emailVal = email.value.trim();
-//     if (!emailVal) {
-//       const errorEl = document.getElementById('error-email');
-//       errorEl.textContent = 'Email is required.';
-//       errorEl.classList.remove('hidden');
-//       isValid = false;
-//     } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailVal)) {
-//       const errorEl = document.getElementById('error-email');
-//       errorEl.textContent = 'Please enter a valid email.';
-//       errorEl.classList.remove('hidden');
-//       isValid = false;
-//     }
-
-//     // GitHub (opcional pero con formato @username si se llena)
-//     const githubVal = github.value.trim();
-//     if (githubVal && !/^@?[\w-]{1,39}$/.test(githubVal)) {
-//       const errorEl = document.getElementById('error-github');
-//       errorEl.textContent = 'Invalid GitHub username.';
-//       errorEl.classList.remove('hidden');
-//       isValid = false;
-//     }
-
-
-//     // Upload obligatorio
-//     if (!avatarFile) {
-//       fileError.textContent = 'Please upload an image.';
-//       fileError.classList.remove('hidden');
-//       isValid = false;
-//     }
-
-//     if (!isValid) return;
-
-//     // si todo ok, ya podrías pasar a SuccessView
-//     console.log({
-//       name: name.value,
-//       email: emailVal,
-//       github: githubVal,
-//       avatarFile,
-//       avatarURL
-//     });
-//   });
-//   console.log("¿Encontró el form?", form);
 
 }
